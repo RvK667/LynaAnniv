@@ -1,0 +1,24 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff5f8,#ffd9e6 70%)}
+.cadre{position:absolute;top:50%;left:50%;width:min(88vw,62vh,520px);padding:5% 5% 0;padding:min(4.4vw,3vh,26px) min(4.4vw,3vh,26px) min(12vw,8vh,70px);
+  background:#fff;border-radius:22px;box-shadow:0 30px 60px #d9568a40;transform:translate(-50%,-50%);animation:balancer 7s ease-in-out infinite}
+.cadre::before{content:"";position:absolute;top:-13px;left:34%;width:32%;height:28px;background:#ffb3cbcc;transform:rotate(-4deg)}
+.cadre::after{content:"💗";position:absolute;bottom:2.5%;left:0;right:0;text-align:center;font-size:1.6rem}
+#bouquet{display:block;width:100%;aspect-ratio:4/5;border-radius:14px;background:#ffe6ee}
+.tige{fill:none;stroke:#6f9a63;stroke-width:5;stroke-linecap:round}
+.feuille{fill:#7fae6f;stroke:#5d8a55;stroke-width:1.5}
+.monte{animation:monte 1s ease-out var(--d) both}
+.petale{animation:eclore 1.5s cubic-bezier(.3,.8,.3,1) var(--d) both}
+.forme{stroke:#d9568a66;stroke-width:1.2}
+.veine{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:.8}
+.retour{position:fixed;z-index:2;top:calc(env(safe-area-inset-top, 0px) + 14px);left:14px;padding:.5rem 1.1rem;border-radius:99px;
+  background:#fff;color:#8a2f55;box-shadow:0 6px 18px #d9568a50;text-decoration:none;font:600 1rem Fredoka,system-ui,sans-serif}
+#coeurs i{position:fixed;bottom:-40px;z-index:1;font-style:normal;color:#ff8fb3;pointer-events:none;animation:monter linear infinite}
+@keyframes monte{from{transform:translateY(60px);opacity:0}}
+@keyframes eclore{from{transform:rotate(var(--f)) scale(0);opacity:0}35%{transform:rotate(var(--f)) scale(.35,.65);opacity:1}}
+@keyframes balancer{50%{transform:translate(-50%,-50%) perspective(900px) rotateY(7deg) rotate(1deg)}}
+@keyframes monter{from{opacity:.7}to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cadre,.monte,.petale{animation:none}#coeurs{display:none}}
+.suite{position:fixed;z-index:2;left:50%;bottom:2%;transform:translateX(-50%);width:max-content;max-width:92vw;padding:.7rem 1.3rem;border-radius:99px;
+  background:#fff;color:#8a2f55;box-shadow:0 6px 18px #d9568a50;text-decoration:none;font:600 1.05rem Fredoka,system-ui,sans-serif;animation:venir 1s 5s both}
+@keyframes venir{from{opacity:0;visibility:hidden}}

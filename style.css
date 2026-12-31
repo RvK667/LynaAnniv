@@ -1,0 +1,44 @@
+/* Couleurs à personnaliser */
+:root{--nuit:#ffd9e6;--prune:#fff5f8;--rose:#ff8fb3;--ivoire:#fff;--or:#d9568a;--texte:#8a2f55}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--nuit);color:var(--texte);font-family:Fredoka,system-ui,sans-serif;overflow-x:hidden}
+html,body{height:100%;overflow:hidden}
+#track{position:fixed;inset:0}
+.stage{touch-action:none;position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,var(--prune),var(--nuit) 70%)}
+.intro{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;text-align:center;padding:1.5rem}
+.intro h1{font-weight:600;font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.05}
+.scene{position:absolute;inset:0;display:grid;place-items:center;perspective:1100px}
+.polaroid{width:min(84vw,440px,58vh);background:var(--ivoire);padding:5% 5% 15%;border-radius:22px;
+  box-shadow:0 30px 60px #d9568a40;transform-style:preserve-3d;opacity:0}
+.window{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ffe6ee;border-radius:14px}
+.photo{position:absolute;inset:0;background:linear-gradient(150deg,#ffc2d6,#ffe0c7,#e3d4ff);
+  display:grid;place-content:center;text-align:center;font-size:1.3rem;will-change:transform,clip-path}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.count{position:absolute;top:1.5rem;right:1.8rem;font-size:1.5rem;color:var(--or)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#fff1}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--or));transform-origin:left;transform:scaleX(0)}
+.surprise{position:absolute;z-index:3;left:50%;bottom:11%;width:max-content;max-width:92vw;text-align:center;
+  padding:.8rem 1.6rem;border-radius:99px;background:var(--ivoire);color:var(--texte);text-decoration:none;
+  font-size:1.25rem;box-shadow:0 0 40px #e8a0ad90;opacity:0;visibility:hidden;transform:translate(-50%,30px)}
+.surprise:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+
+/* Détails mignons : ruban adhésif, petit cœur, cœurs qui montent */
+.polaroid::before{content:"";position:absolute;top:-13px;left:34%;width:32%;height:28px;background:#ffb3cbcc;transform:rotate(-4deg)}
+.polaroid::after{content:"💗";position:absolute;bottom:2.5%;left:0;right:0;text-align:center;font-size:1.6rem}
+.coeur{font-size:4rem;animation:battre 1.4s ease-in-out infinite}
+#coeurs i{position:fixed;bottom:-40px;z-index:1;font-style:normal;color:var(--rose);pointer-events:none;animation:monter linear infinite}
+@keyframes battre{50%{transform:scale(1.15)}}
+@keyframes monter{from{opacity:.7}to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#coeurs{display:none}.coeur{animation:none}}
+.fleche{position:absolute;z-index:3;bottom:2%;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:var(--or);
+  font:600 2rem/1 Fredoka,system-ui,sans-serif;box-shadow:0 6px 18px #d9568a50;cursor:pointer}
+#precedent{left:6%}#suivant{right:6%}
+
+/* Textes sous les photos ; le bouton final passe en haut pour ne rien cacher */
+.scene{padding:90px 0 75px}
+.polaroid{width:min(84vw,440px,calc((100vh - 290px)*.75));width:min(84vw,440px,calc((100dvh - 290px)*.75));padding:5% 5% 0}
+.polaroid::after{display:none}
+figcaption{height:5.6rem;display:grid;place-items:center;text-align:center;font-size:clamp(.85rem,2vh,1.1rem);line-height:1.25}
+.surprise{top:4%;bottom:auto}
+.count{top:auto;bottom:calc(2% + 14px);right:50%;transform:translateX(50%)}
